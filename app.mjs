@@ -1,7 +1,7 @@
-import {sample,createGame,parseNames,validGame,drawOne} from './core.mjs';
-const el=id=>document.getElementById(id), key='christmas-gift-draw-v1';
+import {sample,createGame,validGame,drawOne} from './core.mjs?v=2';
+const el=id=>document.getElementById(id), key='christmas-gift-draw-v2';
 let game=createGame(sample), busy=false, promptEvent=null;
-try {const cache=JSON.parse(localStorage.getItem(key));if(validGame(cache))game=cache;} catch {}
+try {const cache=JSON.parse(localStorage.getItem(key));if(validGame(cache) && JSON.stringify(cache.names)===JSON.stringify(sample))game=cache;} catch {}
 function persist(){try{localStorage.setItem(key,JSON.stringify(game));}catch{}}
 function render(){
  const left=game.names.length-game.drawn.length;
@@ -16,9 +16,6 @@ el('draw').onclick=()=>{
  busy=true;persist();render();document.body.classList.add('gift-open');
  setTimeout(()=>{busy=false;document.body.classList.remove('gift-open');render();},640);
 };
-el('edit').onclick=()=>{el('list').value=game.names.join('\n');el('error').textContent='';el('editor').showModal();};
-el('cancel').onclick=()=>el('editor').close();
-el('form').onsubmit=e=>{e.preventDefault();try{game=createGame(parseNames(el('list').value));persist();render();el('editor').close();}catch(e){el('error').textContent=e.message;}};
 el('reset').onclick=()=>el('resetDialog').showModal();
 el('noReset').onclick=()=>el('resetDialog').close();
 el('yesReset').onclick=()=>{game=createGame(game.names);persist();render();el('resetDialog').close();};

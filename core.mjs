@@ -1,10 +1,4 @@
-export const sample = ['热可可礼盒', '松木香薰蜡烛', '圣诞毛绒袜', '姜饼饼干', '暖手口袋杯'];
-export function parseNames(text) {
-  const names=text.split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
-  if(!names.length||names.length>60||names.some(n=>[...n].length>60))
-    throw new Error('请填写 1–60 份礼物，每份名称最多 60 个字。');
-  return names;
-}
+export const sample = ['德芙礼盒', '围巾', '圣诞香薰蜡烛', '德芙礼盒', '曲奇饼礼盒'];
 export function createGame(names) {
   return {names:[...names], drawn:[]};
 }

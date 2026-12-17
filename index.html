@@ -4,7 +4,7 @@
 <header class="top"><span class="brand">❄ <span>圣诞礼物局</span></span><button id="install" class="small quiet" type="button">添加到桌面</button></header>
 <section class="hero" aria-labelledby="title">
 <div class="copy"><p class="kicker">DECEMBER GIFT CLUB</p><h1 id="title">圣诞礼物抽签<span>把惊喜留给拆盒的那一刻</span></h1><p class="lede">轮流点礼盒，每份礼物只抽中一次。</p>
-<div class="actions"><button id="draw" class="primary" type="button">抽一份礼物</button><button id="edit" class="small quiet" type="button">编辑礼物</button></div>
+<div class="actions"><button id="draw" class="primary" type="button">抽一份礼物</button></div>
 <p id="remaining" class="remaining"></p></div>
 <div class="art" aria-hidden="true">
 <svg viewBox="0 0 360 300" role="presentation"><defs><linearGradient id="red" x2=".9" y2="1"><stop stop-color="#ee8c79"/><stop offset="1" stop-color="#a93731"/></linearGradient><linearGradient id="cream" x2=".8" y2="1"><stop stop-color="#fcf0d4"/><stop offset="1" stop-color="#cf9b54"/></linearGradient></defs>
@@ -19,9 +19,8 @@
 <div class="panel result" aria-labelledby="result-title"><p class="kicker">THE BIG REVEAL</p><h2 id="result-title">今天的惊喜</h2><p id="winner" role="status" aria-live="polite">还没拆开第一份礼物</p></div>
 <div class="panel history" aria-labelledby="history-title"><div class="panel-head"><h2 id="history-title">抽礼物记录</h2><button id="reset" class="small text-button" type="button">重开本局</button></div><p id="empty">第一份礼物等你来拆。</p><ol id="history"></ol></div>
 </section>
-<footer>礼物清单和结果仅保存在当前设备。同一场聚会请用一台手机轮流抽。</footer>
+<footer>抽奖结果仅保存在当前设备。同一场聚会请用一台手机轮流抽。</footer>
 </main>
-<dialog id="editor"><form id="form"><h2>准备礼物清单</h2><p>每行填一份礼物。若同款有两份，可以写两行。</p><label for="list">礼物名称</label><textarea id="list" rows="7" maxlength="4200" required></textarea><p id="error" role="alert"></p><p class="hint">保存新清单会开始新的一局。</p><div class="modal-actions"><button type="button" id="cancel" class="small quiet">取消</button><button type="submit" class="primary">保存清单</button></div></form></dialog>
 <dialog id="how"><h2>把礼盒放进手机桌面</h2><p>iPhone：用 Safari 打开，点「分享」，再选「添加到主屏幕」。</p><p>安卓：用 Chrome 打开，点右上角菜单，选择「安装应用」或「添加到主屏幕」。</p><p class="hint">如果你从聊天软件里打开，请先用手机浏览器打开链接。</p><button class="primary" id="closeHow" type="button">知道了</button></dialog>
 <dialog id="resetDialog"><h2>重新开始这一局？</h2><p>保留礼物清单，清空已抽记录。</p><div class="modal-actions"><button id="noReset" class="small quiet" type="button">取消</button><button id="yesReset" class="primary" type="button">重新开始</button></div></dialog>
-<script type="module" src="./app.mjs"></script></body></html>
+<script type="module" src="./app.mjs?v=2"></script></body></html>
