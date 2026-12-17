@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>圣诞礼物抽签</title><meta name="description" content="把惊喜交给圣诞夜。输入礼物清单，抽取不重复的圣诞礼物。"><meta name="theme-color" content="#0e2b24"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css"></head>
+<body><main class="wrap">
+<header class="top"><span class="brand">❄ <span>圣诞礼物局</span></span><button id="install" class="small quiet" type="button">添加到桌面</button></header>
+<section class="hero" aria-labelledby="title">
+<div class="copy"><p class="kicker">DECEMBER GIFT CLUB</p><h1 id="title">圣诞礼物抽签<span>把惊喜留给拆盒的那一刻</span></h1><p class="lede">轮流点礼盒，每份礼物只抽中一次。</p>
+<div class="actions"><button id="draw" class="primary" type="button">抽一份礼物</button><button id="edit" class="small quiet" type="button">编辑礼物</button></div>
+<p id="remaining" class="remaining"></p></div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 360 300" role="presentation"><defs><linearGradient id="red" x2=".9" y2="1"><stop stop-color="#ee8c79"/><stop offset="1" stop-color="#a93731"/></linearGradient><linearGradient id="cream" x2=".8" y2="1"><stop stop-color="#fcf0d4"/><stop offset="1" stop-color="#cf9b54"/></linearGradient></defs>
+<circle cx="180" cy="145" r="123" fill="none" stroke="#88a88c" stroke-opacity=".42" stroke-dasharray="2 7"/><circle cx="180" cy="145" r="108" fill="#1a3e31"/>
+<ellipse cx="185" cy="252" rx="122" ry="16" fill="#082017" opacity=".67"/>
+<g fill="#d9b979"><circle cx="78" cy="88" r="3"/><circle cx="301" cy="157" r="3"/><circle cx="121" cy="47" r="2.5"/><circle cx="239" cy="48" r="2.5"/><circle cx="266" cy="95" r="3"/><circle cx="67" cy="171" r="2.5"/><circle cx="293" cy="77" r="2"/></g>
+<g transform="rotate(-11 98 205)"><rect x="55" y="178" width="75" height="67" rx="7" fill="#628671"/><rect x="51" y="170" width="84" height="22" rx="6" fill="#84a58b"/><rect x="88" y="170" width="13" height="75" fill="#dfc68f"/></g>
+<g transform="rotate(12 269 207)"><rect x="233" y="179" width="70" height="66" rx="6" fill="#c4a05a"/><rect x="228" y="173" width="80" height="17" rx="5" fill="#e6c580"/><rect x="263" y="173" width="12" height="72" fill="#f8ecd1"/></g>
+<g class="main-gift"><rect x="107" y="137" width="145" height="107" rx="9" fill="url(#red)"/><rect x="165" y="135" width="27" height="109" fill="url(#cream)"/><g class="lid"><rect x="98" y="124" width="163" height="34" rx="7" fill="#dd685d"/><rect x="164" y="124" width="29" height="34" fill="#f1d59b"/><path d="M178 125C150 119 126 103 139 86c12-16 34 5 40 30m1 9c23-5 49-22 38-38-11-16-34 3-38 29" fill="none" stroke="#eed09a" stroke-width="10" stroke-linecap="round"/><circle cx="179" cy="124" r="9" fill="#fde6b3"/></g><path d="M116 172h36v58h-36z" fill="#fff" opacity=".06"/></g>
+</svg></div></section>
+<section class="sheet">
+<div class="panel result" aria-labelledby="result-title"><p class="kicker">THE BIG REVEAL</p><h2 id="result-title">今天的惊喜</h2><p id="winner" role="status" aria-live="polite">还没拆开第一份礼物</p></div>
+<div class="panel history" aria-labelledby="history-title"><div class="panel-head"><h2 id="history-title">抽礼物记录</h2><button id="reset" class="small text-button" type="button">重开本局</button></div><p id="empty">第一份礼物等你来拆。</p><ol id="history"></ol></div>
+</section>
+<footer>礼物清单和结果仅保存在当前设备。同一场聚会请用一台手机轮流抽。</footer>
+</main>
+<dialog id="editor"><form id="form"><h2>准备礼物清单</h2><p>每行填一份礼物。若同款有两份，可以写两行。</p><label for="list">礼物名称</label><textarea id="list" rows="7" maxlength="4200" required></textarea><p id="error" role="alert"></p><p class="hint">保存新清单会开始新的一局。</p><div class="modal-actions"><button type="button" id="cancel" class="small quiet">取消</button><button type="submit" class="primary">保存清单</button></div></form></dialog>
+<dialog id="how"><h2>把礼盒放进手机桌面</h2><p>iPhone：用 Safari 打开，点「分享」，再选「添加到主屏幕」。</p><p>安卓：用 Chrome 打开，点右上角菜单，选择「安装应用」或「添加到主屏幕」。</p><p class="hint">如果你从聊天软件里打开，请先用手机浏览器打开链接。</p><button class="primary" id="closeHow" type="button">知道了</button></dialog>
+<dialog id="resetDialog"><h2>重新开始这一局？</h2><p>保留礼物清单，清空已抽记录。</p><div class="modal-actions"><button id="noReset" class="small quiet" type="button">取消</button><button id="yesReset" class="primary" type="button">重新开始</button></div></dialog>
+<script type="module" src="./app.mjs"></script></body></html>
